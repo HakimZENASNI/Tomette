@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomette, cuisine au feu de bois</title>
+<meta name="description" content="Tomette, restaurant à Lyon : un four en briques, du bois, et une carte courte qui passe par le feu.">
+<meta name="theme-color" content="#3c261c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 1 38 11.5v21L20 43 2 32.500v-21z' fill='%233c261c'/%3E%3Cpath d='M12 15h16M20 15v15' stroke='%23e97451' stroke-width='2.500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300&family=Mona+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="nav" id="nav">
+  <nav class="nav-liens" aria-label="Navigation principale">
+    <a href="#four">Le four</a>
+    <a href="#carte">La carte</a>
+    <a href="#journee">La journée</a>
+    <a href="#salle">La salle</a>
+  </nav>
+  <a class="logo" href="#haut" aria-label="Tomette, retour en haut">
+    <svg viewBox="0 0 40 44" aria-hidden="true">
+      <path class="logo-fond" d="M20 1.500 37.500 11.700v20.600L20 42.500 2.500 32.300V11.700z"/>
+      <path class="logo-trait" pathLength="1" d="M20 1.500 37.500 11.700v20.600L20 42.500 2.500 32.300V11.700z"/>
+      <path class="logo-t" d="M12.500 15.500h15M20 15.500v14.500"/>
+    </svg>
+  </a>
+  <div class="nav-droite">
+    <a class="bouton fantome" href="#reserver"><span>Réserver</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" inert>
+  <a href="#four">Le four</a>
+  <a href="#carte">La carte</a>
+  <a href="#journee">La journée</a>
+  <a href="#salle">La salle</a>
+  <a href="#reserver">Réserver</a>
+</div>
+
+<main id="contenu">
+
+  <!-- 1. Accueil : la photo se referme en tomette, puis le sol se pose autour -->
+  <section class="accueil" id="haut">
+    <div class="scene">
+      <div class="ruche" id="ruche"></div>
+      <div class="foyer" id="foyer">
+        <img id="foyer-img" alt="Deux pains au levain sur une planche, devant un feu de cheminée en briques"
+             src="https://images.unsplash.com/photo-1622834909117-df0ed88666ec?auto=format&fit=crop&w=2000&q=75"
+             srcset="https://images.unsplash.com/photo-1622834909117-df0ed88666ec?auto=format&fit=crop&w=1100&q=70 1100w, https://images.unsplash.com/photo-1622834909117-df0ed88666ec?auto=format&fit=crop&w=2000&q=75 2000w"
+             sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" fetchpriority="high">
+        <div class="voile" id="voile"></div>
+        <canvas id="braises" aria-hidden="true"></canvas>
+      </div>
+      <div class="accueil-texte" id="accueil-texte">
+        <p class="surtitre">Cuisine au feu de bois, Lyon</p>
+        <h1><span class="ligne"><span>Tout passe</span></span> <span class="ligne"><span>par le four</span></span></h1>
+        <a class="bouton" href="#reserver"><span>Réserver une table</span></a>
+      </div>
+      <a class="descendre" id="descendre" href="#manifeste" aria-label="Descendre"><i></i></a>
+    </div>
+  </section>
+
+  <!-- 2. Le texte qui s'encre au défilement -->
+  <section class="manifeste" id="manifeste">
+    <p id="encre">Tomette, c’est un four en briques <i data-photo="1706011465964-7a226eea129a"></i> au milieu de la salle, du bois de chêne, et douze plats. Le pain y cuit le matin, les légumes à midi, la viande le soir <i data-photo="1558030006-450675393462"></i>. Quand le feu baisse, on fait les desserts.</p>
+  </section>
+
+  <!-- 3. Le four : la température monte -->
+  <section class="four" id="four">
+    <div class="four-texte">
+      <p class="surtitre">Le four</p>
+      <h2 class="titre">La cuisson commence quand la brique est chaude</h2>
+      <p class="degres" aria-hidden="true"><span id="degres">20</span><sup>°C</sup></p>
+      <ul class="paliers" id="paliers">
+        <li data-t="180"><b>180°</b> Les desserts, quand le feu retombe</li>
+        <li data-t="250"><b>250°</b> Le pain, porte fermée</li>
+        <li data-t="320"><b>320°</b> Les légumes, entiers, dans la cendre</li>
+        <li data-t="420"><b>420°</b> La viande et le poisson, en quelques minutes</li>
+      </ul>
+    </div>
+    <div class="mercure" aria-hidden="true"><i id="mercure"></i></div>
+    <div class="four-photos">
+      <figure class="cadre"><img loading="lazy" alt="Une main enfourne à la pelle dans un four en terre" src="https://images.unsplash.com/photo-1787005241512-3b70e4c03840?auto=format&fit=crop&w=1000&h=750&q=72"></figure>
+      <figure class="cadre haut"><img loading="lazy" alt="Des flammes et des étincelles montent dans le noir" src="https://images.unsplash.com/photo-1612239145552-05d698febefe?auto=format&fit=crop&w=900&h=1150&q=72"></figure>
+      <figure class="cadre"><img loading="lazy" alt="Une viande grillée, tranchée sur une planche" src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&h=750&q=72"></figure>
+    </div>
+  </section>
+
+  <!-- 4. Cru / cuit : la loupe hexagonale -->
+  <section class="crucuit" id="crucuit">
+    <div class="crucuit-tete">
+      <div>
+        <p class="surtitre">Avant, après</p>
+        <h2 class="titre">Du cageot à la poêle</h2>
+      </div>
+      <p>Promenez la tomette sur les légumes : dessous, ils sont déjà passés au four.</p>
+    </div>
+    <div class="loupe" id="loupe">
+      <img loading="lazy" alt="Légumes crus : tomates, radis, carottes, aubergine, betterave" src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=1800&h=1010&q=75">
+      <img loading="lazy" class="cuit" id="cuit" alt="Les mêmes légumes d’hiver rôtis dans une poêle noire" src="https://images.unsplash.com/photo-1606791422814-b32c705e3e2f?auto=format&fit=crop&w=1800&h=1010&q=75">
+      <svg class="loupe-trait" aria-hidden="true"><polygon id="loupe-trait"/></svg>
+      <button class="bouton" id="bascule" aria-pressed="false"><span>Tout passer au four</span></button>
+    </div>
+  </section>
+
+  <!-- 5. La carte -->
+  <section class="carte" id="carte">
+    <div class="carte-tete">
+      <div>
+        <p class="surtitre">La carte</p>
+        <h2 class="titre">Douze plats, un seul feu</h2>
+      </div>
+      <div class="onglets" id="onglets" role="tablist" aria-label="Parties de la carte"></div>
+    </div>
+    <div id="plats"></div>
+    <div class="apercu" id="apercu" aria-hidden="true"></div>
+  </section>
+
+  <!-- 6. La journée : la façade se dessine, le soleil passe, la nuit tombe -->
+  <section class="journee" id="journee">
+    <div class="scene" id="ciel">
+      <div class="journee-texte">
+        <p class="surtitre">Une journée</p>
+        <h2 class="heure"><span class="sr">La journée de Tomette</span><span id="heure" aria-hidden="true">08:00</span></h2>
+        <div class="moments" id="moments">
+          <article><h3>On allume</h3><p>Trois bûches de chêne. Il faut quatre heures pour chauffer la brique.</p></article>
+          <article><h3>Premier service</h3><p>Midi à quatorze heures. Les tables dehors partent en premier.</p></article>
+          <article><h3>Le soleil de cinq heures</h3><p>La salle est vide, la lumière traverse. On épluche.</p></article>
+          <article><h3>Second service</h3><p>À partir de dix-neuf heures, on voit le four depuis la rue.</p></article>
+          <article><h3>On couvre les braises</h3><p>Elles gardent la chaleur jusqu’au matin, pour le pain.</p></article>
+        </div>
+      </div>
+      <svg class="facade" id="facade" viewBox="0 0 900 640" role="img" aria-label="Dessin de la façade en briques du restaurant, du matin à la nuit"></svg>
+    </div>
+  </section>
+
+  <!-- 7. La salle -->
+  <section class="salle" id="salle">
+    <p class="surtitre">La salle</p>
+    <h2 class="titre">Choisissez votre table</h2>
+    <div class="volets" id="volets"></div>
+  </section>
+
+  <!-- 8. Réserver -->
+  <section class="reserver" id="reserver">
+    <canvas id="carrelage" aria-hidden="true"></canvas>
+    <div class="reserver-grille">
+      <form id="formulaire" novalidate>
+        <p class="surtitre">Réserver</p>
+        <h2 class="titre">Une table chez Tomette</h2>
+
+        <fieldset>
+          <legend>Combien serez-vous ?</legend>
+          <div class="couverts" id="couverts"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Quel jour ?</legend>
+          <div class="jours" id="jours"></div>
+        </fieldset>
+        <fieldset>
+          <legend>À quelle heure ?</legend>
+          <div class="heures" id="heures"></div>
+        </fieldset>
+        <label class="champ" for="nom">À quel nom ?
+          <input id="nom" name="nom" type="text" autocomplete="name" maxlength="60" required>
+        </label>
+        <p class="erreur" id="erreur" role="alert"></p>
+        <button class="bouton" type="submit"><span>Préparer ma demande</span></button>
+      </form>
+
+      <aside class="billet" aria-live="polite">
+        <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1.500 37.500 11.700v20.600L20 42.500 2.500 32.300V11.700zM12.500 15.500h15M20 15.500v14.500"/></svg>
+        <dl>
+          <div><dt>Table</dt><dd id="b-couverts"></dd></div>
+          <div><dt>Jour</dt><dd id="b-jour"></dd></div>
+          <div><dt>Heure</dt><dd id="b-heure"></dd></div>
+          <div><dt>Nom</dt><dd id="b-nom"></dd></div>
+        </dl>
+        <p id="b-note"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="pied-grille">
+    <div><h3>Adresse</h3><p id="p-adresse"></p><a class="lien" id="p-carte" target="_blank" rel="noopener">Voir sur le plan</a></div>
+    <div><h3>Contact</h3><p><a class="lien" id="p-tel"></a><br><a class="lien" id="p-mail"></a></p></div>
+    <div><h3>Horaires</h3><p class="etat" id="etat"></p><table id="p-horaires"></table></div>
+  </div>
+  <p class="enseigne" id="enseigne" aria-hidden="true"></p>
+  <p class="mentions">Restaurant fictif : adresse, téléphone, plats et prix d’exemple. Photos Unsplash. Site créé par Hakim ZENASNI.</p>
+</footer>
+
+<script src="infos.js"></script>
+<script src="facade.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
